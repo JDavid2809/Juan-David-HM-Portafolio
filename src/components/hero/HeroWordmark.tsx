@@ -114,9 +114,9 @@ export function HeroWordmark() {
       ref={containerRef}
       data-hero-wordmark
       aria-hidden="true"
-      className="select-none cursor-default w-full px-2 sm:px-5 pt-6 sm:pt-8 text-center will-change-transform"
+      className="select-none cursor-default w-full px-2 sm:px-5 pt-2 md:pt-8 text-center will-change-transform"
     >
-      <div className="inline-flex w-full items-end justify-center whitespace-nowrap origin-bottom scale-y-[1.16] font-display font-bold uppercase leading-[0.86] tracking-[-0.035em] text-[clamp(1.95rem,8.45vw,9.4rem)]">
+      <div className="inline-flex w-full items-end justify-center whitespace-nowrap origin-bottom scale-y-[1.16] font-display font-bold uppercase leading-[0.86] tracking-[-0.035em] text-[clamp(1.6rem,8.4vw,9.4rem)]">
         {CHARS.map((char, idx) =>
           char === " " ? (
             <span

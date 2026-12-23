@@ -100,6 +100,12 @@ export function HeroSection() {
               0
             )
             .fromTo(
+              "[data-opening-mobile]",
+              { y: 0, autoAlpha: 1 },
+              { y: 24, autoAlpha: 0, ease: "power2.out", duration: 0.35 },
+              0
+            )
+            .fromTo(
               "[data-portal-corners]",
               { scale: 1, autoAlpha: 1 },
               { scale: 1.06, autoAlpha: 0, ease: "power2.out", duration: 0.38 },
@@ -136,9 +142,9 @@ export function HeroSection() {
 
         mm.add("(max-width: 767px)", () => {
           buildPortalTimeline(
-            "inset(22% 4.5% 8% 4.5% round 20px)",
-            0.66,
-            "50% 65%"
+            "inset(19% 4% 10% 4% round 20px)",
+            0.76,
+            "50% 56%"
           );
         });
       });
@@ -176,7 +182,7 @@ export function HeroSection() {
       <div
         data-portal-ring
         aria-hidden="true"
-        className="pointer-events-none motion-reduce:hidden absolute inset-[22%_4.5%_8%_4.5%] md:inset-[22%_16%_8%_16%] z-30 rounded-[20px] md:rounded-[24px] shadow-[0_32px_90px_-24px_rgba(15,23,42,0.14)] dark:shadow-[0_36px_96px_-20px_rgba(0,0,0,0.65)]"
+        className="pointer-events-none motion-reduce:hidden absolute inset-[19%_4%_10%_4%] md:inset-[22%_16%_8%_16%] z-30 rounded-[20px] md:rounded-[24px] shadow-[0_32px_90px_-24px_rgba(15,23,42,0.14)] dark:shadow-[0_36px_96px_-20px_rgba(0,0,0,0.65)]"
       />
 
       <HeroTopBar />

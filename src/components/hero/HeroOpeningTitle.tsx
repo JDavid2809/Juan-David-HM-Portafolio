@@ -73,9 +73,9 @@ export function HeroOpeningTitle() {
       ref={containerRef}
       data-opening-title
       aria-hidden="true"
-      className="pointer-events-none motion-reduce:hidden absolute inset-x-0 top-[5.6svh] sm:top-[5svh] z-10 px-4 text-center will-change-transform"
+      className="pointer-events-none motion-reduce:hidden absolute inset-x-0 top-[66px] md:top-[5svh] z-10 px-4 text-center will-change-transform"
     >
-      <p className="mx-auto font-display font-bold uppercase text-fg tracking-[-0.02em] leading-[1.12] text-[clamp(1.7rem,5.4vw,4.8rem)]">
+      <p className="mx-auto font-display font-bold uppercase text-fg tracking-[-0.02em] leading-[1.12] text-[clamp(1.45rem,6.6vw,4.8rem)]">
         <span className="inline-block overflow-hidden align-top pt-[0.22em] pb-[0.06em]">
           <span
             ref={textRef}

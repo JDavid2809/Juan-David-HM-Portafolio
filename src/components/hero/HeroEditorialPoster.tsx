@@ -10,11 +10,11 @@ export function HeroEditorialPoster() {
     >
       <HeroTopEditorial />
 
-      <div className="relative z-20 mx-auto my-auto flex w-full max-w-[1440px] justify-center px-5 py-4 sm:px-10 md:justify-end">
+      <div className="relative z-20 mx-auto my-auto flex w-full max-w-[1440px] justify-center px-5 py-2 sm:px-10 md:py-4 md:justify-end">
         <HeroSpotlightCard />
       </div>
 
-      <div className="relative z-10 pb-3 sm:pb-4">
+      <div className="relative z-10 pb-2 sm:pb-4">
         <HeroWordmark />
       </div>
     </div>

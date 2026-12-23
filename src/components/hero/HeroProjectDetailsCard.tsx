@@ -28,7 +28,7 @@ export function HeroProjectDetailsCard({
   onSelectIndex,
 }: HeroProjectDetailsCardProps) {
   return (
-    <div className="flex h-[168px] sm:h-[180px] w-full flex-col justify-between rounded-2xl border border-border bg-surface/88 p-4 sm:p-5 backdrop-blur-md shadow-[0_16px_40px_-14px_rgba(7,9,14,0.18)]">
+    <div className="flex h-[138px] sm:h-[180px] w-full flex-col justify-between rounded-2xl border border-border bg-surface/88 p-3 sm:p-5 backdrop-blur-md shadow-[0_16px_40px_-14px_rgba(7,9,14,0.18)]">
       <div className="min-h-0 flex-1 overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -52,7 +52,7 @@ export function HeroProjectDetailsCard({
         </AnimatePresence>
       </div>
 
-      <div className="space-y-2.5 pt-2">
+      <div className="space-y-2 sm:space-y-2.5 pt-1.5 sm:pt-2">
         <div className="flex items-center justify-center gap-1.5" role="group" aria-label="Seleccionar proyecto destacado">
           {Array.from({ length: total }).map((_, idx) => {
             const isCurrent = idx === activeIndex;
@@ -75,7 +75,7 @@ export function HeroProjectDetailsCard({
 
         <a
           href="#projects"
-          className="inline-flex h-9 w-full items-center justify-center rounded-full bg-fg px-4 text-xs font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg"
+          className="inline-flex h-8 sm:h-9 w-full items-center justify-center rounded-full bg-fg px-4 text-xs font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg"
         >
           Ver detalles
         </a>

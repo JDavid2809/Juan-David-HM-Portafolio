@@ -56,10 +56,10 @@ export function HeroSpotlightCard() {
           setIsPaused(false);
         }
       }}
-      className="relative z-20 grid w-full max-w-[740px] grid-cols-1 gap-3 sm:grid-cols-3 will-change-transform"
+      className="relative z-20 grid w-full max-w-[740px] grid-cols-1 gap-2 sm:gap-3 sm:grid-cols-3 will-change-transform"
     >
       {/* Left: 2-card synchronized image carousel */}
-      <div className="grid grid-cols-2 gap-3 sm:col-span-2 overflow-hidden">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 sm:col-span-2 overflow-hidden">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={`active-${activeProject.id}`}

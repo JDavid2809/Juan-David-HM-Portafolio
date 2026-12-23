@@ -30,7 +30,7 @@ export function HeroProjectThumb({
       onClick={onSelect}
       aria-label={`Mostrar proyecto ${project.title}`}
       aria-pressed={isActive}
-      className={`group relative h-[136px] sm:h-[180px] w-full overflow-hidden rounded-2xl border p-1.5 backdrop-blur-md shadow-[0_14px_34px_-12px_rgba(7,9,14,0.18)] transition-all cursor-pointer text-left ${
+      className={`group relative h-[104px] sm:h-[180px] w-full overflow-hidden rounded-2xl border p-1.5 backdrop-blur-md shadow-[0_14px_34px_-12px_rgba(7,9,14,0.18)] transition-all cursor-pointer text-left ${
         isActive
           ? "border-accent/60 bg-surface/85"
           : "border-border/80 bg-surface/65 opacity-85 hover:opacity-100 hover:border-accent/40"

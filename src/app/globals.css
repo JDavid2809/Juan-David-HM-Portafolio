@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --fg: #0F172A;
+  --muted: #475569;
+  --border: rgba(15, 23, 42, 0.12);
+  --accent: #2563EB;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+}
+
+.dark {
+  --bg: #07090E;
+  --surface: #0D111A;
+  --fg: #F1F5F9;
+  --muted: #94A3B8;
+  --border: rgba(241, 245, 249, 0.14);
+  --accent: #3B82F6;
+  --accent-fg: #FFFFFF;
+  --accent-soft: rgba(59, 130, 246, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    color-scheme: light;
+    scroll-behavior: auto;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.wordmark-letter {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  paint-order: stroke fill;
+  transition: color 240ms ease, -webkit-text-stroke-color 240ms ease, opacity 240ms ease;
+}
+
+.wordmark-letter[data-active="true"] {
+  color: color-mix(in srgb, var(--accent) 72%, var(--surface));
+  -webkit-text-stroke: 1.75px var(--accent);
+  opacity: 1;
+}
+
+.hero-portal-window {
+  clip-path: inset(22% 16% 8% 16% round 24px);
+}
+
+.hero-portal-stage {
+  transform: scale(0.64);
+  transform-origin: 50% 63%;
+}
+
+@media (max-width: 767px) {
+  .hero-portal-window {
+    clip-path: inset(22% 4.5% 8% 4.5% round 20px);
+  }
+
+  .hero-portal-stage {
+    transform: scale(0.66);
+    transform-origin: 50% 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portal-window {
+    clip-path: none;
+  }
+
+  .hero-portal-stage {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

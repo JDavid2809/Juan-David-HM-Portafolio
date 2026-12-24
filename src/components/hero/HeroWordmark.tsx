@@ -127,7 +127,7 @@ export function HeroWordmark() {
             <span
               key={`${char}-${idx}`}
               data-wordmark-letter
-              className="wordmark-letter relative inline-block origin-bottom text-accent/80 dark:text-accent/75 will-change-transform hover:z-10"
+              className="wordmark-letter relative inline-block origin-bottom text-accent dark:text-accent/90 will-change-transform hover:z-10"
             >
               {char}
             </span>

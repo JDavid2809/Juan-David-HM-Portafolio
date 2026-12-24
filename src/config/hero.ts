@@ -26,13 +26,15 @@ export const HERO_NAV_LINKS: readonly NavLinkItem[] = [
   { label: "Sobre mí", href: "#about" },
   { label: "Habilidades", href: "#skills" },
   { label: "Proyectos", href: "#projects" },
-  { label: "Trayectoria", href: "#experience" },
+  { label: "Certificados", href: "#certificates" },
   { label: "Contacto", href: "#contact" },
 ] as const;
 
 export const HERO_EDITORIAL = {
-  lineOne: "INGENIERÍA WEB,",
-  lineTwo: "DISEÑO SIN RUIDO.",
+  lineOneLead: "JUAN",
+  lineOneAccent: "DAVID",
+  lineTwoAccent: "HERNÁNDEZ",
+  lineTwoEnd: "MENDOZA",
   intro:
     "Hola, soy Juan David Hernández Mendoza, ingeniero enfocado en construir productos web rápidos, limpios y memorables con Next.js, Motion y 3D.",
   ctaLabel: "Explorar proyectos",

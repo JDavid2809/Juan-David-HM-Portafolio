@@ -5,23 +5,14 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { HeroTopBar } from "@/components/layout/HeroTopBar";
-import { HeroParticles } from "@/components/hero/HeroParticles";
 import { HeroOpeningTitle } from "@/components/hero/HeroOpeningTitle";
 import { HeroOpeningRails } from "@/components/hero/HeroOpeningRails";
 import { HeroEditorialPoster } from "@/components/hero/HeroEditorialPoster";
-import { useInViewport } from "@/hooks/useInViewport";
-import { usePointerPosition } from "@/hooks/usePointerPosition";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-
-  const isInViewport = useInViewport(sectionRef, {
-    threshold: 0.01,
-    rootMargin: "80px",
-  });
-  const pointerRef = usePointerPosition(sectionRef);
 
   useGSAP(
     () => {
@@ -50,6 +41,7 @@ export function HeroSection() {
               scrub: 1.0,
               pin: true,
               anticipatePin: 1,
+              refreshPriority: 1,
               invalidateOnRefresh: true,
             },
           });
@@ -158,10 +150,8 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-svh w-full overflow-hidden bg-bg text-fg"
+      className="relative h-svh w-full overflow-hidden bg-transparent text-fg"
     >
-      <HeroParticles pointerRef={pointerRef} isInViewport={isInViewport} />
-
       <HeroOpeningTitle />
 
       <HeroOpeningRails />

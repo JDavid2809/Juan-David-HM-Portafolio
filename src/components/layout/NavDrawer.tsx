@@ -37,6 +37,7 @@ export function NavDrawer({ open, onClose }: NavDrawerProps) {
     <AnimatePresence>
       {open ? (
         <motion.div
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label="Navegación principal"
@@ -78,11 +79,11 @@ export function NavDrawer({ open, onClose }: NavDrawerProps) {
                   <a
                     href={item.href}
                     onClick={onClose}
-                    className="group flex items-center justify-between py-5 sm:py-6 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-fg hover:text-accent transition-colors"
+                    className="group flex items-center justify-between py-5 sm:py-6 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-fg hover:text-accent-ink transition-colors"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className="size-6 sm:size-8 text-muted group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                      className="size-6 sm:size-8 text-muted group-hover:text-accent-ink group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
                       aria-hidden="true"
                     />
                   </a>

@@ -8,9 +8,10 @@
   --fg: #0F172A;
   --muted: #475569;
   --border: rgba(15, 23, 42, 0.12);
-  --accent: #2563EB;
-  --accent-fg: #FFFFFF;
-  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent: #90E0EF;
+  --accent-fg: #06131A;
+  --accent-ink: #0077B6;
+  --accent-soft: rgba(144, 224, 239, 0.28);
 }
 
 .dark {
@@ -19,9 +20,10 @@
   --fg: #F1F5F9;
   --muted: #94A3B8;
   --border: rgba(241, 245, 249, 0.14);
-  --accent: #3B82F6;
-  --accent-fg: #FFFFFF;
-  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent: #90E0EF;
+  --accent-fg: #06131A;
+  --accent-ink: #90E0EF;
+  --accent-soft: rgba(144, 224, 239, 0.16);
 }
 
 @theme inline {
@@ -32,6 +34,7 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
@@ -83,14 +86,14 @@
 }
 
 .wordmark-letter {
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  -webkit-text-stroke: 1.25px color-mix(in srgb, var(--accent-ink) 55%, transparent);
   paint-order: stroke fill;
   transition: color 240ms ease, -webkit-text-stroke-color 240ms ease, opacity 240ms ease;
 }
 
 .wordmark-letter[data-active="true"] {
-  color: color-mix(in srgb, var(--accent) 72%, var(--surface));
-  -webkit-text-stroke: 1.75px var(--accent);
+  color: var(--accent);
+  -webkit-text-stroke: 1.8px var(--accent-ink);
   opacity: 1;
 }
 
@@ -114,7 +117,66 @@
   }
 }
 
+.skills-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.scroll-bottom-veil {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 22%,
+    rgba(0, 0, 0, 0.48) 52%,
+    rgba(0, 0, 0, 0.88) 80%,
+    #000 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 22%,
+    rgba(0, 0, 0, 0.48) 52%,
+    rgba(0, 0, 0, 0.88) 80%,
+    #000 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .scroll-bottom-veil {
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .skills-marquee-mask {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
   .hero-portal-window {
     clip-path: none;
   }

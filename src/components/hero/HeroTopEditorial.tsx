@@ -13,12 +13,18 @@ export function HeroTopEditorial() {
         <h1 className="font-display font-bold uppercase text-fg tracking-[-0.02em] leading-[1.04] text-[clamp(1.75rem,7.6vw,4.75rem)] md:text-[clamp(2.55rem,5.4vw,4.75rem)]">
           <span className="block overflow-hidden pt-[0.16em] -mt-[0.12em]">
             <span data-hero-line className="block will-change-transform">
-              {HERO_EDITORIAL.lineOne}
+              <span className="text-fg">{HERO_EDITORIAL.lineOneLead}</span>{" "}
+              <span className="wordmark-letter text-accent dark:text-accent/95">
+                {HERO_EDITORIAL.lineOneAccent}
+              </span>
             </span>
           </span>
           <span className="block overflow-hidden pt-[0.16em] -mt-[0.12em]">
             <span data-hero-line className="block will-change-transform">
-              {HERO_EDITORIAL.lineTwo}
+              <span className="wordmark-letter text-accent dark:text-accent/95">
+                {HERO_EDITORIAL.lineTwoAccent}
+              </span>{" "}
+              <span className="text-fg">{HERO_EDITORIAL.lineTwoEnd}</span>
             </span>
           </span>
         </h1>

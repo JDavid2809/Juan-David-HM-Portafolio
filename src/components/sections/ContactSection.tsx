@@ -38,9 +38,13 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative bg-bg text-fg border-t border-border px-5 pt-24 pb-12 sm:px-10 sm:pt-36 sm:pb-14"
+      className="relative bg-transparent text-fg px-5 pt-24 pb-12 sm:px-10 sm:pt-36 sm:pb-14"
     >
-      <SectionReveal className="mx-auto max-w-6xl space-y-16 sm:space-y-24">
+      <SectionReveal
+        scrollFocus
+        scrollFocusEnd="top 58%"
+        className="mx-auto max-w-6xl space-y-16 sm:space-y-24"
+      >
         <div className="space-y-8">
           <h2
             id="contact-heading"
@@ -48,7 +52,7 @@ export function ContactSection() {
             className="font-display font-bold uppercase text-4xl sm:text-6xl lg:text-[4.8rem] tracking-[-0.02em] leading-[0.94] max-w-[14ch] text-balance"
           >
             {CONTACT_CONFIG.headingLead}{" "}
-            <span className="text-accent">{CONTACT_CONFIG.headingAccent}</span>
+            <span className="text-accent-ink">{CONTACT_CONFIG.headingAccent}</span>
           </h2>
 
           <p
@@ -75,7 +79,7 @@ export function ContactSection() {
               className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent cursor-pointer"
             >
               {copied ? (
-                <Check className="size-4 text-accent" aria-hidden="true" />
+                <Check className="size-4 text-accent-ink" aria-hidden="true" />
               ) : (
                 <Copy className="size-4 text-muted" aria-hidden="true" />
               )}
@@ -94,11 +98,11 @@ export function ContactSection() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-sm font-medium text-fg hover:text-accent transition-colors"
+                className="group inline-flex items-center gap-1 text-sm font-medium text-fg hover:text-accent-ink transition-colors"
               >
                 <span>{social.label}</span>
                 <ArrowUpRight
-                  className="size-3.5 text-muted group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                  className="size-3.5 text-muted group-hover:text-accent-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                   aria-hidden="true"
                 />
               </a>
@@ -111,7 +115,7 @@ export function ContactSection() {
             </span>
             <a
               href="#hero"
-              className="inline-flex items-center gap-1.5 font-medium text-fg hover:text-accent transition-colors"
+              className="inline-flex items-center gap-1.5 font-medium text-fg hover:text-accent-ink transition-colors"
             >
               <span>Arriba</span>
               <ArrowUp className="size-3.5" aria-hidden="true" />

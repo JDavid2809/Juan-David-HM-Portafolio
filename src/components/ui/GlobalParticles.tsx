@@ -1,15 +1,9 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import { useDocumentVisible } from "@/hooks/useDocumentVisible";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import type { PointerCoords } from "@/hooks/usePointerPosition";
 import { useTheme } from "@/providers/ThemeProvider";
-
-interface HeroParticlesProps {
-  pointerRef: RefObject<PointerCoords>;
-  isInViewport: boolean;
-}
 
 interface Particle {
   x: number;
@@ -42,12 +36,10 @@ function createParticles(width: number, height: number): Particle[] {
   return particles;
 }
 
-export function HeroParticles({
-  pointerRef,
-  isInViewport,
-}: HeroParticlesProps) {
+export function GlobalParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
+  const pointerRef = useRef({ x: 0, y: 0, active: false });
   const themeRef = useRef<"dark" | "light">("dark");
 
   const { theme } = useTheme();
@@ -57,6 +49,33 @@ export function HeroParticles({
   useEffect(() => {
     themeRef.current = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    if (coarse || reducedMotion) return;
+
+    const handleMove = (event: PointerEvent) => {
+      const width = window.innerWidth || 1;
+      const height = window.innerHeight || 1;
+      pointerRef.current.x = (event.clientX / width) * 2 - 1;
+      pointerRef.current.y = -((event.clientY / height) * 2 - 1);
+      pointerRef.current.active = true;
+    };
+
+    const handleLeave = () => {
+      pointerRef.current.active = false;
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", handleLeave, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      document.documentElement.removeEventListener("pointerleave", handleLeave);
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -98,11 +117,11 @@ export function HeroParticles({
 
       const isDark = themeRef.current === "dark";
       const baseRgb = isDark ? [148, 163, 184] : [71, 85, 105];
-      const accentRgb = isDark ? [96, 165, 250] : [37, 99, 235];
+      const accentRgb = isDark ? [144, 224, 239] : [0, 150, 199];
 
       const ptr = pointerRef.current;
-      const ptrX = ((ptr.x + 1) * 0.5) * width;
-      const ptrY = ((-ptr.y + 1) * 0.5) * height;
+      const ptrX = (ptr.x + 1) * 0.5 * width;
+      const ptrY = (-ptr.y + 1) * 0.5 * height;
       const influenceRadius = 175;
 
       const list = particlesRef.current;
@@ -152,13 +171,13 @@ export function HeroParticles({
 
     const observer = new ResizeObserver(() => {
       resize();
-      if (reducedMotion || !isInViewport || !isTabVisible) {
+      if (reducedMotion || !isTabVisible) {
         drawFrame(false);
       }
     });
     observer.observe(canvas);
 
-    const shouldAnimate = isInViewport && isTabVisible && !reducedMotion;
+    const shouldAnimate = isTabVisible && !reducedMotion;
 
     if (!shouldAnimate) {
       drawFrame(false);
@@ -179,16 +198,14 @@ export function HeroParticles({
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [pointerRef, isInViewport, isTabVisible, reducedMotion]);
+  }, [isTabVisible, reducedMotion]);
 
   return (
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      data-animation-active={
-        isInViewport && isTabVisible && !reducedMotion ? "true" : "false"
-      }
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full block"
+      data-animation-active={isTabVisible && !reducedMotion ? "true" : "false"}
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full block"
     />
   );
 }

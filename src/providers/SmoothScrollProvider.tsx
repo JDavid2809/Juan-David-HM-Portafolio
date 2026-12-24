@@ -23,6 +23,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       smoothWheel: true,
       wheelMultiplier: 0.9,
       anchors: true,
+      prevent: (node) => Boolean(node.closest("[data-lenis-prevent]")),
     });
 
     lenis.on("scroll", ScrollTrigger.update);

@@ -1,107 +1,189 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { SKILL_DISCIPLINES, SKILLS_HEADING } from "@/config/skills";
-import { SectionReveal } from "@/components/motion/SectionReveal";
+import { useCallback, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { SKILL_LANES, SKILLS_HEADING } from "@/config/skills";
+import { SkillMarqueeLane } from "@/components/sections/skills/SkillMarqueeLane";
+import { useInViewport } from "@/hooks/useInViewport";
+import { useDocumentVisible } from "@/hooks/useDocumentVisible";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function SkillsSection() {
-  const [activeId, setActiveId] = useState<string>(SKILL_DISCIPLINES[0].id);
-  const active =
-    SKILL_DISCIPLINES.find((item) => item.id === activeId) ??
-    SKILL_DISCIPLINES[0];
+  const sectionRef = useRef<HTMLElement>(null);
+  const tweensRef = useRef<gsap.core.Tween[]>([]);
+  const hoverScalesRef = useRef<{ value: number }[]>(
+    SKILL_LANES.map(() => ({ value: 1 }))
+  );
+  const scrollBoostRef = useRef({ value: 1 });
+
+  const isInViewport = useInViewport(sectionRef, {
+    threshold: 0.01,
+    rootMargin: "120px",
+  });
+  const isTabVisible = useDocumentVisible();
+  const reducedMotion = useReducedMotion();
+
+  const shouldAnimate = isInViewport && isTabVisible && !reducedMotion;
+
+  const syncTimeScales = useCallback(() => {
+    const boost = scrollBoostRef.current.value;
+    tweensRef.current.forEach((tween, idx) => {
+      const hoverFactor = hoverScalesRef.current[idx]?.value ?? 1;
+      tween.timeScale(boost * hoverFactor);
+    });
+  }, []);
+
+  const handleLaneHover = useCallback(
+    (laneIndex: number, hovered: boolean) => {
+      const proxy = hoverScalesRef.current[laneIndex];
+      if (!proxy) return;
+
+      gsap.to(proxy, {
+        value: hovered ? 0.15 : 1,
+        duration: 0.45,
+        ease: "power2.out",
+        overwrite: "auto",
+        onUpdate: syncTimeScales,
+      });
+    },
+    [syncTimeScales]
+  );
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section || reducedMotion) return;
+
+      const tracks = Array.from(
+        section.querySelectorAll<HTMLDivElement>("[data-skills-track]")
+      );
+      if (tracks.length === 0) return;
+
+      const boostProxy = scrollBoostRef.current;
+      boostProxy.value = 1;
+      hoverScalesRef.current.forEach((item) => {
+        item.value = 1;
+      });
+
+      const createdTweens = tracks.map((el) => {
+        const direction = el.dataset.direction === "right" ? "right" : "left";
+        const duration = Number(el.dataset.duration) || 32;
+
+        return direction === "left"
+          ? gsap.fromTo(
+              el,
+              { xPercent: 0 },
+              { xPercent: -50, duration, ease: "none", repeat: -1 }
+            )
+          : gsap.fromTo(
+              el,
+              { xPercent: -50 },
+              { xPercent: 0, duration, ease: "none", repeat: -1 }
+            );
+      });
+
+      tweensRef.current = createdTweens;
+      syncTimeScales();
+
+      if (!isInViewport || !isTabVisible) {
+        createdTweens.forEach((tween) => tween.pause());
+      }
+
+      const st = ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom top",
+        onUpdate: (self) => {
+          const velocity = Math.abs(self.getVelocity());
+          const targetBoost = 1 + Math.min(2.4, velocity / 750);
+
+          if (targetBoost > boostProxy.value) {
+            boostProxy.value = targetBoost;
+            syncTimeScales();
+          }
+
+          gsap.to(boostProxy, {
+            value: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            overwrite: "auto",
+            onUpdate: syncTimeScales,
+          });
+        },
+      });
+
+      return () => {
+        st.kill();
+        gsap.killTweensOf(boostProxy);
+        hoverScalesRef.current.forEach((item) => gsap.killTweensOf(item));
+        tweensRef.current = [];
+      };
+    },
+    { scope: sectionRef, dependencies: [reducedMotion], revertOnUpdate: true }
+  );
+
+  useEffect(() => {
+    const tweens = tweensRef.current;
+    if (tweens.length === 0) return;
+
+    if (shouldAnimate) {
+      tweens.forEach((tween) => tween.play());
+    } else {
+      tweens.forEach((tween) => tween.pause());
+    }
+  }, [shouldAnimate]);
 
   return (
     <section
       id="skills"
+      ref={sectionRef}
       aria-labelledby="skills-heading"
-      className="relative bg-surface text-fg border-t border-border px-5 py-24 sm:px-10 sm:py-36"
+      data-animation-active={shouldAnimate ? "true" : "false"}
+      className="relative bg-transparent text-fg py-24 sm:py-32 lg:py-36 overflow-x-clip"
     >
-      <SectionReveal className="mx-auto max-w-6xl space-y-12 sm:space-y-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      {/* Soft atmospheric #90e0ef mist behind the open canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[78vw] max-w-[960px] rounded-full blur-3xl opacity-35 dark:opacity-15"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, #90E0EF 0%, transparent 70%)",
+        }}
+      />
+
+      <div data-scroll-focus className="relative z-10">
+        {/* Centered Editorial Header */}
+        <div className="mx-auto max-w-3xl px-5 sm:px-10 text-center space-y-4 mb-14 sm:mb-20">
           <h2
             id="skills-heading"
-            data-reveal
-            className="font-display font-bold uppercase text-3xl sm:text-5xl tracking-[-0.015em] leading-[0.98] max-w-[18ch] text-balance"
+            className="font-display font-bold uppercase leading-[0.98] tracking-[-0.02em] text-[clamp(2.6rem,6.5vw,5.4rem)] pt-[0.14em]"
           >
-            {SKILLS_HEADING.lead}{" "}
-            <span className="text-accent">{SKILLS_HEADING.accent}</span>{" "}
-            {SKILLS_HEADING.end}
+            <span className="text-fg">{SKILLS_HEADING.lineOne}</span>{" "}
+            <span className="wordmark-letter text-accent dark:text-accent/95">
+              {SKILLS_HEADING.lineTwo}
+            </span>
           </h2>
-
-          <div
-            data-reveal
-            role="tablist"
-            aria-label="Disciplinas técnicas"
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0"
-          >
-            {SKILL_DISCIPLINES.map((discipline) => {
-              const isSelected = discipline.id === active.id;
-              return (
-                <button
-                  key={discipline.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-controls={`skills-panel-${discipline.id}`}
-                  onClick={() => setActiveId(discipline.id)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                    isSelected ? "text-accent-fg" : "text-muted hover:text-fg"
-                  }`}
-                >
-                  {isSelected ? (
-                    <motion.span
-                      layoutId="active-skill-tab"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-accent"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <span className="relative z-10">{discipline.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          <p className="mx-auto max-w-[46ch] text-sm sm:text-base leading-relaxed text-muted">
+            {SKILLS_HEADING.subtitle}
+          </p>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            id={`skills-panel-${active.id}`}
-            role="tabpanel"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 pt-2"
-          >
-            <div className="lg:col-span-5 space-y-3">
-              <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-fg">
-                {active.label}
-              </h3>
-              <p className="text-base text-muted leading-relaxed max-w-[44ch]">
-                {active.summary}
-              </p>
-            </div>
-
-            <ul className="lg:col-span-7 divide-y divide-border border-t border-b border-border">
-              {active.items.map((skill) => (
-                <li
-                  key={skill.name}
-                  className="group py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-6"
-                >
-                  <span className="text-base sm:text-lg font-medium tracking-tight text-fg group-hover:text-accent transition-colors shrink-0">
-                    {skill.name}
-                  </span>
-                  <span className="text-sm text-muted sm:text-right">
-                    {skill.role}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </AnimatePresence>
-      </SectionReveal>
+        {/* 3 Full-Bleed Open-Canvas Marquee Lanes */}
+        <div className="space-y-6 sm:space-y-8">
+          {SKILL_LANES.map((lane, idx) => (
+            <SkillMarqueeLane
+              key={lane.id}
+              lane={lane}
+              reducedMotion={reducedMotion}
+              onHoverChange={(hovered) => handleLaneHover(idx, hovered)}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

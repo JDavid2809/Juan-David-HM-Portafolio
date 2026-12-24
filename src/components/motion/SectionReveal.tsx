@@ -10,9 +10,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 interface SectionRevealProps {
   children: ReactNode;
   className?: string;
+  scrollFocus?: boolean;
+  scrollFocusEnd?: string;
 }
 
-export function SectionReveal({ children, className }: SectionRevealProps) {
+export function SectionReveal({
+  children,
+  className,
+  scrollFocus = false,
+  scrollFocusEnd,
+}: SectionRevealProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -25,17 +32,17 @@ export function SectionReveal({ children, className }: SectionRevealProps) {
 
         gsap.fromTo(
           targets,
-          { y: 24, opacity: 0 },
+          { y: 18, opacity: 0.72 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: "power4.out",
+            duration: 0.7,
+            stagger: 0.07,
+            ease: "power3.out",
             clearProps: "transform",
             scrollTrigger: {
               trigger: containerRef.current,
-              start: "top 82%",
+              start: "top 92%",
               once: true,
             },
           }
@@ -48,7 +55,12 @@ export function SectionReveal({ children, className }: SectionRevealProps) {
   );
 
   return (
-    <div ref={containerRef} className={className}>
+    <div
+      ref={containerRef}
+      data-scroll-focus={scrollFocus ? "" : undefined}
+      data-scroll-focus-end={scrollFocusEnd}
+      className={className}
+    >
       {children}
     </div>
   );

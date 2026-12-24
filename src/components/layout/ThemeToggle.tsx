@@ -25,7 +25,7 @@ export function ThemeToggle() {
       aria-label={label}
       aria-pressed={isDark}
       title={label}
-      className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface/80 backdrop-blur-md text-fg transition-colors hover:border-accent hover:text-accent cursor-pointer"
+      className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface/80 backdrop-blur-md text-fg transition-colors hover:border-accent hover:text-accent-ink cursor-pointer"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -34,7 +34,7 @@ export function ThemeToggle() {
           animate={{ rotate: 0, opacity: 1, scale: 1 }}
           exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex items-center justify-center text-accent"
+          className="inline-flex items-center justify-center text-accent-ink"
         >
           {isDark ? (
             <Moon className="size-4" aria-hidden="true" />

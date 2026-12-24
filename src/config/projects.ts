@@ -1,8 +1,9 @@
 export const PROJECT_CATEGORIES = [
   "Todos",
-  "Producto Web",
-  "3D & Motion",
-  "Sistemas",
+  "Apps & POS",
+  "Web & CMS",
+  "Marketplace",
+  "SaaS & Móvil",
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -19,87 +20,128 @@ export interface ProjectItem {
   stack: readonly string[];
   liveUrl: string;
   repoUrl: string;
-  imageSrc?: string;
+  imageSrc: string;
   imageAlt: string;
   isTemplateData: boolean;
 }
 
 export const PROJECTS_HEADING = {
-  lead: "Proyectos",
-  accent: "seleccionados",
+  lineOne: "DEL CONCEPTO",
+  lineTwo: "A PRODUCCIÓN.",
+  subtitle:
+    "Productos reales llevados a producción: plataformas SaaS, puntos de venta, sitios con CMS y marketplaces.",
 } as const;
 
 export const PROJECTS: readonly ProjectItem[] = [
   {
-    id: "portal-portfolio",
+    id: "grupo-daros",
     index: "01",
-    title: "Portafolio Portal JDHM",
-    category: "3D & Motion",
-    year: "2026",
+    title: "Grupo Daros — POS / TPV",
+    category: "Apps & POS",
+    year: "2025",
     summary:
-      "Experiencia web minimalista con portal WebGL expandible, cambio de tema radial y partículas reactivas al puntero.",
+      "Sistema de punto de venta para una empresa de frutas, verduras y legumbres. Incluye ventas, inventario, productos, cajas, tickets, cierres y pagos.",
     challenge:
-      "Combinar un shader 3D interactivo y expansión controlada por scroll sin provocar tirones ni redimensionar el buffer WebGL en cada frame.",
+      "Centralizar la operación diaria de caja, inventario y cobros de una comercializadora de productos frescos en una interfaz rápida y confiable.",
     solution:
-      "Expansión GPU-only mediante clip-path inset, carga diferida con fallback CSS inmediato y pausa automática fuera de vista o con pestaña oculta.",
-    stack: ["Next.js 16", "React 19", "Three.js", "GSAP", "Lenis"],
-    liveUrl: "#hero",
+      "Aplicación multiplataforma en Ionic, React, TypeScript y Capacitor conectada a un backend en NestJS con Supabase y despliegue en Render.",
+    stack: [
+      "Ionic",
+      "React",
+      "TypeScript",
+      "Capacitor",
+      "NestJS",
+      "Supabase",
+      "Render",
+    ],
+    liveUrl: "",
     repoUrl: "",
-    imageAlt: "Vista previa del portafolio interactivo Portal JDHM",
+    imageSrc: "/proyectos/daros.png",
+    imageAlt: "Sistema POS / TPV de Grupo Daros",
     isTemplateData: false,
   },
   {
-    id: "case-study-web",
+    id: "digyto-solutions",
     index: "02",
-    title: "Plataforma de Gestión Web",
-    category: "Producto Web",
+    title: "Digyto Solutions",
+    category: "Web & CMS",
     year: "2025",
     summary:
-      "Caso editable — panel operativo con flujos rápidos, estados optimistas y diseño responsivo para escritorio y móvil.",
+      "Sitio web empresarial con CMS para gestionar contenido, animaciones, internacionalización y optimización SEO.",
     challenge:
-      "Presentar información densa de forma escaneable manteniendo tiempos de respuesta bajos y navegación fluida en dispositivos modestos.",
+      "Ofrecer una presencia corporativa dinámica en varios idiomas que el equipo pueda actualizar sin depender de despliegues de código.",
     solution:
-      "Modularización por dominio, renderizado híbrido en servidor y transiciones discretas de estado con Motion para evitar saltos visuales.",
-    stack: ["Next.js", "TypeScript", "Tailwind v4", "PostgreSQL"],
+      "Implementación con Next.js, Payload CMS y MongoDB, animaciones con GSAP, estilos en Tailwind CSS y estructura optimizada para SEO.",
+    stack: ["Next.js", "Payload CMS", "Tailwind CSS", "GSAP", "MongoDB"],
     liveUrl: "",
     repoUrl: "",
-    imageAlt: "Vista previa de la plataforma de gestión web",
-    isTemplateData: true,
+    imageSrc: "/proyectos/digyto.png",
+    imageAlt: "Sitio web empresarial de Digyto Solutions",
+    isTemplateData: false,
   },
   {
-    id: "case-study-motion",
+    id: "quieroflores",
     index: "03",
-    title: "Landing Editorial Interactiva",
-    category: "3D & Motion",
+    title: "QuieroFlores — Marketplace de florerías",
+    category: "Marketplace",
     year: "2025",
     summary:
-      "Caso editable — narrativa por capítulos sincronizada al scroll con tipografía expresiva y recursos optimizados.",
+      "MVP de un marketplace B2C para conectar florerías de San Martín Texmelucan y municipios cercanos, con catálogo de WhatsApp, automatización y gestión de productos.",
     challenge:
-      "Construir una experiencia memorable que mantenga legibilidad y contraste en modo claro y oscuro sin depender de animaciones pesadas.",
+      "Digitalizar la venta local de florerías conectando sus catálogos con el canal donde ya atienden a sus clientes: WhatsApp.",
     solution:
-      "Coreografía contenida con ScrollTrigger, respetando prefers-reduced-motion y priorizando transform y opacity en todo el recorrido.",
-    stack: ["React", "GSAP", "Motion", "Tailwind CSS"],
+      "Backend en NestJS integrado con las APIs de WhatsApp y Meta para automatizar el catálogo, la gestión de productos y la atención de pedidos.",
+    stack: ["NestJS", "WhatsApp API", "Meta APIs"],
     liveUrl: "",
     repoUrl: "",
-    imageAlt: "Vista previa de la landing editorial interactiva",
-    isTemplateData: true,
+    imageSrc: "/proyectos/quieroflores.png",
+    imageAlt: "Marketplace B2C QuieroFlores",
+    isTemplateData: false,
   },
   {
-    id: "case-study-system",
+    id: "uttecam",
     index: "04",
-    title: "Sistema de Diseño Modular",
-    category: "Sistemas",
+    title: "Sitio web UTTECAM + Dashboard administrativo",
+    category: "Web & CMS",
     year: "2024",
     summary:
-      "Caso editable — biblioteca de tokens semánticos, componentes accesibles y patrones reutilizables para múltiples vistas.",
+      "Desarrollo y mejoras del sitio institucional de la universidad, incluyendo un panel administrativo para gestionar dinámicamente su contenido.",
     challenge:
-      "Mantener consistencia visual y comportamiento accesible por teclado entre páginas distintas sin duplicar estilos ni lógica.",
+      "Mantener actualizado un sitio institucional con múltiples áreas académicas facilitando la administración sin editar código manualmente.",
     solution:
-      "Tokens CSS en Tailwind v4, primitivas pequeñas con contratos estrictos en TypeScript y documentación clara de estados.",
-    stack: ["TypeScript", "Tailwind v4", "React", "ARIA"],
+      "Mejoras al portal institucional junto con un dashboard administrativo para crear, editar y publicar contenido de forma dinámica.",
+    stack: [],
     liveUrl: "",
     repoUrl: "",
-    imageAlt: "Vista previa del sistema de diseño modular",
-    isTemplateData: true,
+    imageSrc: "/proyectos/uttecam.png",
+    imageAlt: "Sitio web institucional UTTECAM y panel administrativo",
+    isTemplateData: false,
+  },
+  {
+    id: "askoa",
+    index: "05",
+    title: "Askoa — Gestión Integral para Restaurantes",
+    category: "SaaS & Móvil",
+    year: "2026",
+    summary:
+      "Plataforma SaaS multi-sucursal y app móvil para restaurantes con toma de órdenes, cocina en vivo, control de mesas, roles personalizables y notificaciones en tiempo real.",
+    challenge:
+      "Sincronizar la operación de salón, cocina y múltiples sucursales en tiempo real con distintos permisos y acceso desde móvil y escritorio.",
+    solution:
+      "Plataforma web y app móvil con React y Capacitor conectadas a una API modular en NestJS, Prisma y PostgreSQL con eventos en vivo mediante Socket.IO.",
+    stack: [
+      "React",
+      "Capacitor",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Socket.IO",
+    ],
+    liveUrl: "",
+    repoUrl: "",
+    imageSrc: "/proyectos/Askoa.webp",
+    imageAlt:
+      "Plataforma SaaS y app móvil Askoa para gestión integral de restaurantes",
+    isTemplateData: false,
   },
 ] as const;

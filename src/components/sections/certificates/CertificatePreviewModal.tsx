@@ -64,7 +64,12 @@ export function CertificatePreviewModal({
     activeItem?.category === "Reconocimientos" ? Award : BadgeCheck;
 
   const actionHref = activeItem?.pdfSrc ?? activeItem?.credentialUrl;
-  const actionLabel = activeItem?.pdfSrc ? "ABRIR PDF" : "VER CREDENCIAL";
+  const actionLabel = activeItem?.pdfSrc ? "ABRIR PDF" : "VER CERTIFICADO";
+  const hasExternalVerify = Boolean(
+    activeItem?.pdfSrc &&
+      activeItem?.credentialUrl &&
+      activeItem.credentialUrl.startsWith("https://")
+  );
 
   return (
     <AnimatePresence>
@@ -163,6 +168,18 @@ export function CertificatePreviewModal({
                       className="inline-flex items-center gap-2 rounded-sm bg-accent px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-accent-fg transition-opacity hover:opacity-90 whitespace-nowrap"
                     >
                       <span>{actionLabel}</span>
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  ) : null}
+
+                  {hasExternalVerify ? (
+                    <a
+                      href={activeItem?.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-white/25 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.08em] opacity-90 transition-colors hover:border-accent hover:text-accent whitespace-nowrap"
+                    >
+                      <span>VERIFICAR</span>
                       <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
                   ) : null}

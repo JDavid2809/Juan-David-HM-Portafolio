@@ -38,7 +38,11 @@ export function CertificatesSection() {
     () => {
       const mm = gsap.matchMedia();
 
-      const buildTimeline = (spreadDistance: string, endDistance: string) => {
+      const buildTimeline = (
+        leftSpread: string,
+        rightSpread: string,
+        endDistance: string
+      ) => {
         const spinProxy = { value: 0 };
 
         const tl = gsap.timeline({
@@ -58,13 +62,13 @@ export function CertificatesSection() {
         tl.fromTo(
           "[data-cert-word-left]",
           { x: 0 },
-          { x: `-${spreadDistance}`, ease: "power2.out", duration: 0.28 },
+          { x: `-${leftSpread}`, ease: "power2.out", duration: 0.28 },
           0
         )
           .fromTo(
             "[data-cert-word-right]",
             { x: 0 },
-            { x: spreadDistance, ease: "power2.out", duration: 0.28 },
+            { x: rightSpread, ease: "power2.out", duration: 0.28 },
             0
           )
           .fromTo(
@@ -134,17 +138,22 @@ export function CertificatesSection() {
 
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => buildTimeline("26vw", "+=260%")
+        () => buildTimeline("20vw", "21vw", "+=260%")
       );
 
       mm.add(
-        "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => buildTimeline("18vw", "+=210%")
+        "(min-width: 640px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)",
+        () => buildTimeline("16vw", "17vw", "+=220%")
+      );
+
+      mm.add(
+        "(max-width: 639px) and (prefers-reduced-motion: no-preference)",
+        () => buildTimeline("13vw", "13vw", "+=200%")
       );
 
       return () => mm.revert();
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [CERTIFICATES.length], revertOnUpdate: true }
   );
 
   if (reducedMotion) {
@@ -233,7 +242,7 @@ export function CertificatesSection() {
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
         <h2
           id="certificates-heading"
-          className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-7 font-display font-bold uppercase leading-[0.95] tracking-[-0.025em] text-[clamp(2rem,6.6vw,5.8rem)] whitespace-nowrap"
+          className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-6 font-display font-bold uppercase leading-[0.95] tracking-[-0.025em] text-[clamp(1.55rem,5.2vw,4.7rem)] whitespace-nowrap"
         >
           <span
             data-cert-word-left
@@ -260,7 +269,7 @@ export function CertificatesSection() {
       {/* Interactive 3D sphere of certificate covers */}
       <div
         data-cert-sphere
-        className="relative z-20 flex w-full items-center justify-center opacity-0 will-change-transform"
+        className="relative z-20 flex h-full w-full items-center justify-center opacity-0 will-change-transform"
       >
         <CertificatesSphere
           items={CERTIFICATES}

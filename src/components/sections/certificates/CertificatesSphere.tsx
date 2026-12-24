@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import Image from "next/image";
 import { Award, BadgeCheck } from "lucide-react";
-import { gsap } from "gsap";
 import type { CertificateItem } from "@/config/certificates";
 
 interface CertificatesSphereProps {
@@ -21,13 +20,20 @@ interface SphereNode {
   key: string;
 }
 
-const NODE_COUNT = 14;
+const MIN_NODES = 12;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
-function getSphereRadius(width: number) {
-  if (width >= 1024) return 240;
-  if (width >= 640) return 190;
-  return 134;
+function getSphereRadius(width: number, height: number) {
+  const maxByWidth =
+    width >= 1280
+      ? 310
+      : width >= 1024
+        ? 265
+        : width >= 640
+          ? 210
+          : Math.min(144, Math.floor(width * 0.36));
+  const maxByHeight = Math.max(122, Math.floor(height * 0.37));
+  return Math.min(maxByWidth, maxByHeight);
 }
 
 function round2(value: number) {
@@ -35,11 +41,12 @@ function round2(value: number) {
 }
 
 function buildFibonacciSphere(items: readonly CertificateItem[]): SphereNode[] {
-  const safeCount = Math.max(NODE_COUNT, items.length);
+  const safeCount = Math.max(MIN_NODES, items.length);
   const nodes: SphereNode[] = [];
 
   for (let i = 0; i < safeCount; i += 1) {
-    const y = 1 - (i / Math.max(1, safeCount - 1)) * 2;
+    // Centered Fibonacci lattice avoids bunching at the north/south poles
+    const y = 1 - ((i + 0.5) / safeCount) * 2;
     const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
     const theta = GOLDEN_ANGLE * i;
 
@@ -63,7 +70,7 @@ export function CertificatesSphere({
 }: CertificatesSphereProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const radiusRef = useRef(240);
+  const radiusRef = useRef(265);
 
   const rotRef = useRef({ x: 0.14, y: 0 });
   const velRef = useRef({ x: 0, y: 0 });
@@ -83,12 +90,16 @@ export function CertificatesSphere({
     if (!container) return;
 
     const syncRadius = () => {
-      radiusRef.current = getSphereRadius(window.innerWidth);
+      radiusRef.current = getSphereRadius(
+        window.innerWidth,
+        window.innerHeight
+      );
     };
     syncRadius();
 
     const observer = new ResizeObserver(syncRadius);
     observer.observe(container);
+    window.addEventListener("resize", syncRadius, { passive: true });
 
     const onPointerDown = (event: PointerEvent) => {
       dragRef.current.active = true;
@@ -139,6 +150,7 @@ export function CertificatesSphere({
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", syncRadius);
       container.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
@@ -172,39 +184,28 @@ export function CertificatesSphere({
         const y2 = n.y * cosX - z1 * sinX;
         const z2 = n.y * sinX + z1 * cosX;
 
-        const depth = (z2 + 1) / 2;
         const x = round2(x1 * radius);
         const y = round2(y2 * radius);
-        const z = round2(z2 * radius * 0.65);
+        const z = round2(z2 * radius);
 
-        const scale = round2(0.64 + depth * 0.42);
-        const rawOpacity =
-          depth < 0.42
-            ? 0.1 + depth * 0.45
-            : 0.35 + (depth - 0.42) * 1.12;
-        const opacity = round2(Math.max(0.1, Math.min(1, rawOpacity)));
+        // True spherical tangent orientation (edge-on at silhouette rim)
+        const yaw = round2(Math.atan2(x1, z2) * (180 / Math.PI));
+        const pitch = round2(
+          -Math.asin(Math.max(-1, Math.min(1, y2))) * (180 / Math.PI)
+        );
 
-        const tiltY = round2(Math.atan2(x1, z2) * (180 / Math.PI) * 0.45);
-        const tiltX = round2(-y2 * 22);
-        const zIndex = Math.round(depth * 40);
+        const opacity =
+          z2 < 0
+            ? round2(0.11 + (z2 + 1) * 0.14)
+            : round2(Math.min(1, 0.32 + z2 * 0.85));
 
-        gsap.set(el, {
-          xPercent: -50,
-          yPercent: -50,
-          x,
-          y,
-          z,
-          rotationY: tiltY,
-          rotationX: tiltX,
-          scale,
-          opacity,
-          zIndex,
-          pointerEvents: depth > 0.48 ? "auto" : "none",
-        });
+        el.style.transform = `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${z}px) rotateY(${yaw}deg) rotateX(${pitch}deg)`;
+        el.style.opacity = String(opacity);
+        el.style.zIndex = String(Math.round(((z2 + 1) / 2) * 50));
+        el.style.pointerEvents = z2 > 0.1 ? "auto" : "none";
       }
     };
 
-    // Always position nodes on initial mount / activation change
     renderSphere();
 
     if (!isActive) {
@@ -217,7 +218,7 @@ export function CertificatesSphere({
       if (disposed) return;
 
       if (!dragRef.current.active) {
-        rotRef.current.y += 0.0028 + velRef.current.y;
+        rotRef.current.y += 0.0024 + velRef.current.y;
         rotRef.current.x = Math.max(
           -0.65,
           Math.min(0.65, rotRef.current.x + velRef.current.x)
@@ -242,8 +243,8 @@ export function CertificatesSphere({
     <div
       ref={containerRef}
       data-animation-active={isActive ? "true" : "false"}
-      className="relative flex h-[340px] w-full max-w-[660px] sm:h-[460px] lg:h-[560px] items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
-      style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
+      className="relative flex h-full w-full items-center justify-center select-none touch-pan-y cursor-grab active:cursor-grabbing"
+      style={{ perspective: "1150px", transformStyle: "preserve-3d" }}
     >
       {nodes.map((node, idx) => {
         const Icon =
@@ -261,41 +262,37 @@ export function CertificatesSphere({
               onSelect(node.item);
             }}
             aria-label={`Ver ${node.item.title}`}
-            className="group absolute left-1/2 top-1/2 h-[74px] w-[104px] sm:h-[96px] sm:w-[136px] lg:h-[114px] lg:w-[164px] overflow-hidden rounded-[4px] border-[1.5px] border-fg/80 dark:border-white/75 bg-surface shadow-[0_14px_30px_-14px_rgba(15,23,42,0.32)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.8)] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent will-change-transform transition-[border-color] duration-200 hover:border-accent"
+            style={{ backfaceVisibility: "visible" }}
+            className="group absolute left-1/2 top-1/2 h-[64px] w-[92px] sm:h-[82px] sm:w-[116px] lg:h-[98px] lg:w-[140px] overflow-hidden rounded-[2px] border-[1.5px] border-fg/85 dark:border-white/75 bg-bg shadow-[0_14px_30px_-14px_rgba(15,23,42,0.32)] dark:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.8)] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent will-change-transform transition-[border-color] duration-200 hover:border-accent"
           >
             {node.item.imageSrc ? (
               <Image
                 src={node.item.imageSrc}
                 alt={node.item.imageAlt}
                 fill
-                sizes="(max-width: 639px) 104px, (max-width: 1023px) 136px, 164px"
+                sizes="(max-width: 639px) 92px, (max-width: 1023px) 116px, 140px"
                 draggable={false}
                 className="object-cover select-none pointer-events-none"
               />
             ) : (
-              <div className="relative flex h-full w-full flex-col justify-between p-2 sm:p-2.5 lg:p-3 bg-gradient-to-br from-surface via-surface to-accent/15 dark:from-[#121926] dark:via-[#0D131C] dark:to-[#123342]">
+              <div className="relative flex h-full w-full flex-col justify-between p-2 sm:p-2.5 bg-gradient-to-br from-surface via-surface to-accent/15 dark:from-[#121926] dark:via-[#0D131C] dark:to-[#123342]">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-accent/80"
                 />
                 <div className="flex items-center justify-between gap-1">
                   <Icon
-                    className="size-3.5 sm:size-4 text-accent-ink shrink-0"
+                    className="size-3.5 text-accent-ink shrink-0"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span className="font-mono text-[8px] sm:text-[9px] tabular-nums text-muted">
+                  <span className="font-mono text-[8px] tabular-nums text-muted">
                     {node.item.year}
                   </span>
                 </div>
-                <div className="min-w-0 space-y-0.5">
-                  <p className="font-display font-bold uppercase text-[9px] sm:text-[11px] lg:text-xs leading-[1.05] text-fg line-clamp-2">
-                    {node.item.title}
-                  </p>
-                  <p className="hidden sm:block truncate text-[8px] lg:text-[9px] text-muted">
-                    {node.item.issuer}
-                  </p>
-                </div>
+                <p className="font-display font-bold uppercase text-[9px] sm:text-[10px] leading-[1.05] text-fg line-clamp-2">
+                  {node.item.title}
+                </p>
               </div>
             )}
           </button>

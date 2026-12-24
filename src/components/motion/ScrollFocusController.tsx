@@ -51,7 +51,6 @@ export function ScrollFocusController() {
       const skillsSection = document.querySelector("#skills");
       const projectsSection = document.querySelector("#projects");
       const certificatesSection = document.querySelector("#certificates");
-      const contactSection = document.querySelector("#contact");
 
       if (!veil) return;
 
@@ -169,45 +168,6 @@ export function ScrollFocusController() {
               trigger: certificatesSection,
               start: "top 34%",
               end: "top 6%",
-              scrub: 0.35,
-              refreshPriority: -3,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
-
-      // 6. Re-enable as #contact enters, then clear at bottom so footer is 100% sharp
-      if (contactSection) {
-        gsap.fromTo(
-          veil,
-          { autoAlpha: 0 },
-          {
-            autoAlpha: 1,
-            immediateRender: false,
-            ease: "none",
-            scrollTrigger: {
-              trigger: contactSection,
-              start: "top 98%",
-              end: "top 72%",
-              scrub: 0.35,
-              refreshPriority: -3,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          veil,
-          { autoAlpha: 1 },
-          {
-            autoAlpha: 0,
-            immediateRender: false,
-            ease: "none",
-            scrollTrigger: {
-              trigger: contactSection,
-              start: "bottom bottom+=160px",
-              end: "bottom bottom",
               scrub: 0.35,
               refreshPriority: -3,
               invalidateOnRefresh: true,

@@ -49,7 +49,7 @@ export function HeroTopEditorial() {
       {/* Right: Short personal intro + primary pill CTA */}
       <div
         data-hero-intro
-        className="max-w-sm md:max-w-xs space-y-2.5 md:space-y-5 md:pt-1 md:text-left"
+        className="max-w-sm md:max-w-sm space-y-2.5 md:space-y-5 md:pt-1 md:text-left"
       >
         <p className="text-xs sm:text-sm text-muted leading-relaxed">
           {HERO_EDITORIAL.intro}

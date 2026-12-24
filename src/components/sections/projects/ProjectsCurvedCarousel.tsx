@@ -23,12 +23,12 @@ interface ProjectsCurvedCarouselProps {
   onOpenDetails: (project: ProjectItem) => void;
 }
 
-const DEFAULT_RADIUS_X = 455;
+const DEFAULT_RADIUS_X = 490;
 
 function getResponsiveRadius(width: number) {
-  if (width >= 1024) return 455;
-  if (width >= 640) return 350;
-  return 262;
+  if (width >= 1024) return 490;
+  if (width >= 640) return 375;
+  return 275;
 }
 
 function round2(value: number) {

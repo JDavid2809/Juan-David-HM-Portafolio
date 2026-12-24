@@ -11,7 +11,7 @@ export interface AboutChapter {
 export const ABOUT_INTRO = {
   lineOne: "SOBRE",
   lineTwo: "MÍ",
-  bio: "Soy Juan David Hernández Mendoza, desarrollador Full-Stack enfocado en construir sitios rápidos, legibles y con movimiento medido. Combino ingeniería limpia en Next.js con dirección visual minimalista.",
+  bio: "FullStack Software Engineer con experiencia desarrollando aplicaciones web con React, Next.js y TypeScript. He participado en proyectos institucionales y corporativos implementando dashboards administrativos, integración de APIs REST, CMS y despliegues en producción con Node.js, Express, NestJS y Laravel.",
 } as const;
 
 export const ABOUT_CHAPTERS: readonly AboutChapter[] = [
@@ -20,7 +20,7 @@ export const ABOUT_CHAPTERS: readonly AboutChapter[] = [
     coreTitle: "FULL-STACK",
     title: "Desarrollo Full-Stack",
     description:
-      "Construyo aplicaciones web completas de punta a punta con Next.js, React, TypeScript y APIs sólidas listas para producción.",
+      "Aplicaciones web de punta a punta con React, Next.js y TypeScript en frontend, respaldadas por Node.js, Express, NestJS y Laravel en backend.",
     dotColor: "#90E0EF",
     imageSrc: "/SobreMi/Fullstack.png",
     imageAlt: "Ilustración 3D de capas de código Full-Stack",
@@ -28,9 +28,9 @@ export const ABOUT_CHAPTERS: readonly AboutChapter[] = [
   {
     id: "diseno",
     coreTitle: "DISEÑO UI",
-    title: "Diseño e interacción",
+    title: "Dashboards, CMS & UI",
     description:
-      "Interfaces limpias con tipografía con carácter, jerarquía clara, modo claro/oscuro y animaciones fluidas que guían al usuario.",
+      "Paneles administrativos, gestores de contenido (CMS) e interfaces claras pensadas para proyectos institucionales y corporativos.",
     dotColor: "#48CAE4",
     imageSrc: "/SobreMi/Design.png",
     imageAlt: "Ilustración 3D de pluma vectorial y diseño UI",
@@ -38,9 +38,9 @@ export const ABOUT_CHAPTERS: readonly AboutChapter[] = [
   {
     id: "arquitectura",
     coreTitle: "ARQUITECTURA",
-    title: "Arquitectura modular",
+    title: "APIs REST & Escalabilidad",
     description:
-      "Componentes desacoplados, código mantenible y optimización real de carga, estado y rendimiento para escalar sin deuda técnica.",
+      "Integración de APIs REST, modelado de datos y arquitectura modular enfocada en aplicaciones escalables, mantenibles y seguras.",
     dotColor: "#00B4D8",
     imageSrc: "/SobreMi/Arquitectura.png",
     imageAlt: "Ilustración 3D de engranaje de arquitectura de software",
@@ -48,9 +48,9 @@ export const ABOUT_CHAPTERS: readonly AboutChapter[] = [
   {
     id: "multiplataforma",
     coreTitle: "MULTIPLATAFORMA",
-    title: "Experiencia adaptable",
+    title: "Producción & Rendimiento",
     description:
-      "Experiencias responsivas que se sienten nativas en escritorio, tablet y móvil, cuidando gestos, legibilidad y fluidez en cada pantalla.",
+      "Despliegues en producción y experiencias web y móviles responsivas optimizadas para ofrecer alto rendimiento en cualquier dispositivo.",
     dotColor: "#ADE8F4",
     imageSrc: "/SobreMi/Multiplatform.png",
     imageAlt: "Ilustración 3D de laptop, tablet y smartphone multiplataforma",

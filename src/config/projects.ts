@@ -4,6 +4,7 @@ export const PROJECT_CATEGORIES = [
   "Web & CMS",
   "Marketplace",
   "SaaS & Móvil",
+  "SaaS & PWA",
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -73,7 +74,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     solution:
       "Implementación con Next.js, Payload CMS y MongoDB, animaciones con GSAP, estilos en Tailwind CSS y estructura optimizada para SEO.",
     stack: ["Next.js", "Payload CMS", "Tailwind CSS", "GSAP", "MongoDB"],
-    liveUrl: "",
+    liveUrl: "https://digyto.mx/",
     repoUrl: "",
     imageSrc: "/proyectos/digyto.png",
     imageAlt: "Sitio web empresarial de Digyto Solutions",
@@ -92,7 +93,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     solution:
       "Backend en NestJS integrado con las APIs de WhatsApp y Meta para automatizar el catálogo, la gestión de productos y la atención de pedidos.",
     stack: ["NestJS", "WhatsApp API", "Meta APIs"],
-    liveUrl: "",
+    liveUrl: "https://quieroflores.mx/marketplace",
     repoUrl: "",
     imageSrc: "/proyectos/quieroflores.png",
     imageAlt: "Marketplace B2C QuieroFlores",
@@ -111,7 +112,7 @@ export const PROJECTS: readonly ProjectItem[] = [
     solution:
       "Mejoras al portal institucional junto con un dashboard administrativo para crear, editar y publicar contenido de forma dinámica.",
     stack: [],
-    liveUrl: "",
+    liveUrl: "https://uttecam.edu.mx/",
     repoUrl: "",
     imageSrc: "/proyectos/uttecam.png",
     imageAlt: "Sitio web institucional UTTECAM y panel administrativo",
@@ -142,6 +143,32 @@ export const PROJECTS: readonly ProjectItem[] = [
     imageSrc: "/proyectos/Askoa.webp",
     imageAlt:
       "Plataforma SaaS y app móvil Askoa para gestión integral de restaurantes",
+    isTemplateData: false,
+  },
+  {
+    id: "fluvib",
+    index: "06",
+    title: "Fluvib — Sistema de Gestión de Agua Potable",
+    category: "SaaS & PWA",
+    year: "2026",
+    summary:
+      "Plataforma web y PWA con soporte offline-first para comités comunitarios de agua potable, enfocada en el control del padrón de tomas y contribuyentes, cobro de cuotas con emisión de recibos, gestión de cooperaciones, egresos y reportes de tesorería multi-organización con permisos por rol.",
+    challenge:
+      "Operar el cobro de cuotas, emisión de recibos, control de tomas y tesorería multi-organización en comunidades donde la conectividad a internet puede ser intermitente.",
+    solution:
+      "Plataforma web y PWA offline-first desarrollada con Next.js, TypeScript y Tailwind CSS, persistencia local en Dexie (IndexedDB) sincronizada con Supabase (PostgreSQL) y control de permisos por rol.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Dexie (IndexedDB)",
+    ],
+    liveUrl: "https://fluvib.vercel.app/login",
+    repoUrl: "",
+    imageSrc: "/proyectos/Fluvib.webp",
+    imageAlt: "Plataforma web y PWA Fluvib para gestión de agua potable",
     isTemplateData: false,
   },
 ] as const;

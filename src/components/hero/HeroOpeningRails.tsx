@@ -1,45 +1,80 @@
 import { ArrowDown, Mail } from "lucide-react";
-import { CONTACT_CONFIG } from "@/config/contact";
+import { CONTACT_CONFIG, type SocialLinkItem } from "@/config/contact";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 
-export function HeroOpeningRails() {
-  const github = CONTACT_CONFIG.socials.find((s) => s.label === "GitHub");
-  const linkedin = CONTACT_CONFIG.socials.find((s) => s.label === "LinkedIn");
+type TooltipSide = "right" | "top";
 
-  const renderSocialLinks = () => (
+function ProfileTooltip({
+  handle,
+  side,
+}: {
+  handle: string;
+  side: TooltipSide;
+}) {
+  const positionClass =
+    side === "right"
+      ? "left-full top-1/2 ml-2.5 -translate-y-1/2 -translate-x-1.5 group-hover:translate-x-0 group-focus-visible:translate-x-0"
+      : "bottom-full left-0 mb-2.5 translate-y-1.5 group-hover:translate-y-0 group-focus-visible:translate-y-0";
+
+  const caretClass =
+    side === "right"
+      ? "right-full top-1/2 -mr-1 -translate-y-1/2"
+      : "top-full left-3 -mt-1";
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute z-40 opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 ${positionClass}`}
+    >
+      <span className="relative block whitespace-nowrap rounded-full bg-fg px-3 py-1.5 font-mono text-[11px] font-medium tracking-[0.02em] text-bg shadow-lg">
+        {handle}
+        <span
+          className={`absolute size-2 rotate-45 bg-fg ${caretClass}`}
+        />
+      </span>
+    </span>
+  );
+}
+
+function getHoverClass(social: SocialLinkItem) {
+  if (social.icon === "github") {
+    return "hover:text-[#181717] hover:border-[#181717]/45 dark:hover:text-[#FFFFFF] dark:hover:border-[#FFFFFF]/45";
+  }
+  if (social.icon === "linkedin") {
+    return "hover:text-[#0A66C2] hover:border-[#0A66C2]/50 dark:hover:text-[#0A66C2] dark:hover:border-[#0A66C2]/60";
+  }
+  return "hover:text-[#EA4335] hover:border-[#EA4335]/50";
+}
+
+function SocialGlyph({ social }: { social: SocialLinkItem }) {
+  if (social.icon === "github") {
+    return <GitHubIcon className="size-3.5" />;
+  }
+  if (social.icon === "linkedin") {
+    return <LinkedInIcon className="size-3.5" />;
+  }
+  return <Mail className="size-3.5" aria-hidden="true" />;
+}
+
+export function HeroOpeningRails() {
+  const renderSocialLinks = (tooltipSide: TooltipSide) => (
     <>
-      {github ? (
-        <a
-          href={github.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          title="GitHub"
-          className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface/75 backdrop-blur-sm text-muted transition-colors hover:text-[#181717] hover:border-[#181717]/45 dark:hover:text-[#FFFFFF] dark:hover:border-[#FFFFFF]/45"
-        >
-          <GitHubIcon className="size-3.5" />
-        </a>
-      ) : null}
-      {linkedin ? (
-        <a
-          href={linkedin.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          title="LinkedIn"
-          className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface/75 backdrop-blur-sm text-muted transition-colors hover:text-[#0A66C2] hover:border-[#0A66C2]/50 dark:hover:text-[#0A66C2] dark:hover:border-[#0A66C2]/60"
-        >
-          <LinkedInIcon className="size-3.5" />
-        </a>
-      ) : null}
-      <a
-        href={`mailto:${CONTACT_CONFIG.email}`}
-        aria-label="Enviar correo"
-        title={CONTACT_CONFIG.email}
-        className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface/75 backdrop-blur-sm text-muted transition-colors hover:text-[#EA4335] hover:border-[#EA4335]/50"
-      >
-        <Mail className="size-3.5" aria-hidden="true" />
-      </a>
+      {CONTACT_CONFIG.socials.map((social) => {
+        const isExternal = social.href.startsWith("http");
+        return (
+          <a
+            key={social.label}
+            href={social.href}
+            target={isExternal ? "_blank" : undefined}
+            rel={isExternal ? "noopener noreferrer" : undefined}
+            aria-label={`${social.label}: ${social.handle}`}
+            className={`group relative inline-flex size-8 items-center justify-center rounded-full border border-border bg-surface/75 backdrop-blur-sm text-muted transition-colors ${getHoverClass(social)}`}
+          >
+            <ProfileTooltip handle={social.handle} side={tooltipSide} />
+            <SocialGlyph social={social} />
+          </a>
+        );
+      })}
     </>
   );
 
@@ -51,7 +86,7 @@ export function HeroOpeningRails() {
         aria-label="Enlaces rápidos"
         className="motion-reduce:hidden hidden md:flex absolute left-5 lg:left-7 bottom-[8%] z-30 flex-col items-center gap-2.5 will-change-transform"
       >
-        {renderSocialLinks()}
+        {renderSocialLinks("right")}
       </aside>
 
       {/* Desktop top-right: scroll cue in Oswald display font */}
@@ -68,7 +103,10 @@ export function HeroOpeningRails() {
           <span className="[writing-mode:vertical-rl] font-display font-bold uppercase text-xs tracking-[0.22em] select-none">
             Desliza
           </span>
-          <span className="relative h-8 w-px overflow-hidden bg-border" aria-hidden="true">
+          <span
+            className="relative h-8 w-px overflow-hidden bg-border"
+            aria-hidden="true"
+          >
             <span className="absolute inset-x-0 top-0 h-3 bg-fg/55 group-hover:bg-accent transition-colors" />
           </span>
           <ArrowDown
@@ -84,7 +122,9 @@ export function HeroOpeningRails() {
         aria-label="Enlaces y desplazamiento"
         className="motion-reduce:hidden flex md:hidden absolute inset-x-5 bottom-[2.4svh] z-30 items-center justify-between will-change-transform"
       >
-        <div className="flex items-center gap-2">{renderSocialLinks()}</div>
+        <div className="flex items-center gap-2">
+          {renderSocialLinks("top")}
+        </div>
 
         <a
           href="#about"

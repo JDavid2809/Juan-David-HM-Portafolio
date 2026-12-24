@@ -4,6 +4,7 @@ import Image from "next/image";
 import {
   Code2,
   Database,
+  HardDrive,
   Layers,
   MessageCircle,
   Share2,
@@ -55,6 +56,7 @@ const TECH_LOGOS: Record<string, LogoEntry> = {
 const FALLBACK_ICONS: Record<string, LucideIcon> = {
   "payload cms": Layers,
   mongodb: Database,
+  "dexie (indexeddb)": HardDrive,
   "whatsapp api": MessageCircle,
   "meta apis": Share2,
 };

@@ -7,18 +7,18 @@ export const HERO_IDENTITY = {
   mark: "JDHM",
   fullName: "Juan David",
   wordmark: "DESARROLLADOR FULL STACK",
-  role: "Creative & Full-Stack Engineer",
+  role: "FullStack Software Engineer",
   status: "Disponible",
 } as const;
 
 export const HERO_OPENING_PHRASES: readonly string[] = [
-  "FULL STACK",
-  "DISEÑO WEB",
-  "DESARROLLADOR FULL STACK",
-  "INTERFACES 3D",
-  "ARQUITECTURA MODERNA",
-  "ANIMACIONES FLUIDAS",
-  "EXPERIENCIAS DIGITALES",
+  "FULL STACK ENGINEER",
+  "REACT & NEXT.JS",
+  "NODE · NESTJS · LARAVEL",
+  "APIS REST & CMS",
+  "DASHBOARDS & PRODUCCIÓN",
+  "ARQUITECTURA ESCALABLE",
+  "UI/UX & RENDIMIENTO",
 ] as const;
 
 export const HERO_NAV_LINKS: readonly NavLinkItem[] = [
@@ -36,15 +36,15 @@ export const HERO_EDITORIAL = {
   lineTwoAccent: "HERNÁNDEZ",
   lineTwoEnd: "MENDOZA",
   intro:
-    "Hola, soy Juan David Hernández Mendoza, ingeniero enfocado en construir productos web rápidos, limpios y memorables con Next.js, Motion y 3D.",
+    "FullStack Software Engineer con experiencia en React, Next.js y TypeScript, y backend con Node.js, Express, NestJS y Laravel. Desarrollo dashboards administrativos, APIs REST, CMS y despliegues en producción escalables y de alto rendimiento.",
   ctaLabel: "Explorar proyectos",
   ctaHref: "#projects",
 } as const;
 
 export const HERO_BULLETS: readonly string[] = [
-  "Desarrollo Full-Stack",
-  "Animaciones & Scroll 60 fps",
-  "Experiencias 3D WebGL",
+  "React, Next.js & TypeScript",
+  "Node.js, Express, NestJS & Laravel",
+  "Dashboards, APIs REST, CMS & Producción",
 ] as const;
 
 export const THEME_STORAGE_KEY = "jdhm-theme";

@@ -174,12 +174,12 @@ export function ProjectsSection() {
 
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => createScrollTimeline("+=260%", 0.55)
+        () => createScrollTimeline("+=300%", 0.55)
       );
 
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => createScrollTimeline("+=200%", 0.5)
+        () => createScrollTimeline("+=230%", 0.5)
       );
 
       return () => mm.revert();
@@ -299,7 +299,7 @@ export function ProjectsSection() {
             </AnimatePresence>
           </div>
 
-          <div className="flex items-center justify-between lg:justify-end gap-5 shrink-0">
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3 sm:gap-5 shrink-0">
             <div
               role="group"
               aria-label="Seleccionar proyecto"
@@ -329,14 +329,28 @@ export function ProjectsSection() {
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => setSelected(activeProject)}
-              className="inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-xs font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg cursor-pointer whitespace-nowrap"
-            >
-              <span>Ver detalles</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center justify-end gap-2.5 sm:gap-3">
+              {activeProject.liveUrl ? (
+                <a
+                  href={activeProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/85 px-4 py-2 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent-ink whitespace-nowrap"
+                >
+                  <span>Visitar sitio</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              <button
+                type="button"
+                onClick={() => setSelected(activeProject)}
+                className="inline-flex items-center gap-2 rounded-full bg-fg px-4 py-2 text-xs font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg cursor-pointer whitespace-nowrap"
+              >
+                <span>Ver detalles</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

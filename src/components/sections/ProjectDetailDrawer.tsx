@@ -146,41 +146,33 @@ export function ProjectDetailDrawer({
               ) : null}
             </div>
 
-            <div className="pt-8 flex flex-wrap items-center gap-3">
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  onClick={project.liveUrl.startsWith("#") ? onClose : undefined}
-                  target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
-                  rel={project.liveUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
-                >
-                  <span>Ver proyecto</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : (
-                <a
-                  href="#contact"
-                  onClick={onClose}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
-                >
-                  <span>Solicitar detalles</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              )}
+            {project.liveUrl || project.repoUrl ? (
+              <div className="pt-8 flex flex-wrap items-center gap-3">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-xs font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
+                  >
+                    <span>Visitar sitio</span>
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
 
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-medium text-fg hover:border-accent transition-colors"
-                >
-                  <span>Código fuente</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
-              ) : null}
-            </div>
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-medium text-fg hover:border-accent transition-colors"
+                  >
+                    <span>Código fuente</span>
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </motion.aside>
         </div>
       ) : null}

@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Juan David — Creative & Full-Stack Engineer",
+  title: "Juan David Hernández Mendoza — FullStack Software Engineer",
   description:
-    "Portafolio de Juan David: ingeniería web en Next.js, animaciones fluidas a 60 fps y experiencias 3D optimizadas.",
+    "FullStack Software Engineer con experiencia en React, Next.js, TypeScript, Node.js, Express, NestJS y Laravel. Dashboards administrativos, APIs REST, CMS y despliegues en producción.",
 };
 
 const themeInitScript = `

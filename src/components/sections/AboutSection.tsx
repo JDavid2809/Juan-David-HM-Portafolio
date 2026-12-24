@@ -206,7 +206,7 @@ export function AboutSection() {
             </span>
           </h2>
 
-          <p className="max-w-[46ch] text-[11px] sm:text-sm lg:text-[15px] leading-snug sm:leading-relaxed text-muted">
+          <p className="max-w-[48ch] lg:max-w-[56ch] text-[11px] sm:text-sm lg:text-[15px] leading-snug sm:leading-relaxed text-muted">
             {ABOUT_INTRO.bio}
           </p>
         </div>

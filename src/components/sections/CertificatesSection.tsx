@@ -138,17 +138,17 @@ export function CertificatesSection() {
 
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => buildTimeline("20vw", "21vw", "+=260%")
+        () => buildTimeline("20vw", "20vw", "+=260%")
       );
 
       mm.add(
         "(min-width: 640px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => buildTimeline("16vw", "17vw", "+=220%")
+        () => buildTimeline("16vw", "16vw", "+=220%")
       );
 
       mm.add(
         "(max-width: 639px) and (prefers-reduced-motion: no-preference)",
-        () => buildTimeline("13vw", "13vw", "+=200%")
+        () => buildTimeline("12vw", "12vw", "+=200%")
       );
 
       return () => mm.revert();
@@ -167,10 +167,12 @@ export function CertificatesSection() {
           <div className="text-center space-y-2">
             <h2
               id="certificates-heading"
-              className="font-display font-bold uppercase text-[clamp(2.4rem,6vw,5rem)] leading-[0.96] tracking-[-0.02em]"
+              className="font-display font-bold uppercase text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-[-0.03em]"
             >
-              <span className="text-fg">{CERTIFICATES_HEADING.wordLeft}</span>{" "}
-              <span className="wordmark-letter text-accent dark:text-accent/95">
+              <span className="inline-block origin-center scale-x-[0.9] scale-y-[1.36] sm:scale-y-[1.45] text-fg">
+                {CERTIFICATES_HEADING.wordLeft}
+              </span>{" "}
+              <span className="inline-block origin-center scale-x-[0.9] scale-y-[1.36] sm:scale-y-[1.45] wordmark-letter text-accent dark:text-accent/95">
                 {CERTIFICATES_HEADING.wordRight}
               </span>
             </h2>
@@ -242,25 +244,29 @@ export function CertificatesSection() {
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
         <h2
           id="certificates-heading"
-          className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-6 font-display font-bold uppercase leading-[0.95] tracking-[-0.025em] text-[clamp(1.55rem,5.2vw,4.7rem)] whitespace-nowrap"
+          className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-6 font-display font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[clamp(1.85rem,6vw,5.6rem)] whitespace-nowrap"
         >
           <span
             data-cert-word-left
             className="inline-block text-fg will-change-transform"
           >
-            {CERTIFICATES_HEADING.wordLeft}
+            <span className="inline-block origin-center scale-x-[0.9] scale-y-[1.36] sm:scale-y-[1.45]">
+              {CERTIFICATES_HEADING.wordLeft}
+            </span>
           </span>
           <span
             data-cert-word-right
             className="inline-block wordmark-letter text-accent dark:text-accent/95 will-change-transform"
           >
-            {CERTIFICATES_HEADING.wordRight}
+            <span className="inline-block origin-center scale-x-[0.9] scale-y-[1.36] sm:scale-y-[1.45]">
+              {CERTIFICATES_HEADING.wordRight}
+            </span>
           </span>
         </h2>
 
         <p
           data-cert-hint
-          className="mt-4 font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted will-change-[opacity]"
+          className="mt-7 sm:mt-9 font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted will-change-[opacity]"
         >
           {CERTIFICATES_HEADING.hint}
         </p>

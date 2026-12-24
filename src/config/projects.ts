@@ -5,6 +5,7 @@ export const PROJECT_CATEGORIES = [
   "Marketplace",
   "SaaS & Móvil",
   "SaaS & PWA",
+  "EdTech & IA",
 ] as const;
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
@@ -169,6 +170,26 @@ export const PROJECTS: readonly ProjectItem[] = [
     repoUrl: "",
     imageSrc: "/proyectos/Fluvib.webp",
     imageAlt: "Plataforma web y PWA Fluvib para gestión de agua potable",
+    isTemplateData: false,
+  },
+  {
+    id: "triunfando-con-el-ingles",
+    index: "07",
+    title: "Triunfando con el Inglés",
+    category: "EdTech & IA",
+    year: "2025",
+    summary:
+      "Plataforma de cursos de inglés con funcionalidades de aprendizaje y asistente de inteligencia artificial. También contemplaba pagos e infraestructura cloud.",
+    challenge:
+      "Ofrecer una experiencia de aprendizaje interactiva en línea combinando cursos estructurados, acompañamiento con inteligencia artificial y pagos sobre una infraestructura cloud confiable.",
+    solution:
+      "Plataforma full-stack con Next.js y Node.js respaldada por Prisma para el modelado de datos y contenedores Docker preparados para despliegue en la nube.",
+    stack: ["Next.js", "Node.js", "Prisma", "Docker"],
+    liveUrl: "https://tcei.vercel.app/",
+    repoUrl: "",
+    imageSrc: "/proyectos/tcei.webp",
+    imageAlt:
+      "Plataforma de cursos Triunfando con el Inglés con asistente de IA",
     isTemplateData: false,
   },
 ] as const;

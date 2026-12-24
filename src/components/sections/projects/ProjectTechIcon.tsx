@@ -3,6 +3,7 @@
 import Image from "next/image";
 import {
   Code2,
+  Container,
   Database,
   HardDrive,
   Layers,
@@ -57,6 +58,7 @@ const FALLBACK_ICONS: Record<string, LucideIcon> = {
   "payload cms": Layers,
   mongodb: Database,
   "dexie (indexeddb)": HardDrive,
+  docker: Container,
   "whatsapp api": MessageCircle,
   "meta apis": Share2,
 };

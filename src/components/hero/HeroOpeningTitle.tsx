@@ -11,8 +11,8 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrambleTextPlugin, useGSAP);
 
-const HOLD_DURATION_SEC = 2.4;
-const SCRAMBLE_DURATION_SEC = 1.65;
+const HOLD_DURATION_SEC = 4.2;
+const SCRAMBLE_DURATION_SEC = 2.4;
 
 export function HeroOpeningTitle() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,8 +46,8 @@ export function HeroOpeningTitle() {
             scrambleText: {
               text: nextPhrase,
               chars: "upperCase",
-              revealDelay: 0.2,
-              speed: 0.45,
+              revealDelay: 0.35,
+              speed: 0.25,
               tweenLength: true,
             },
             ease: "power2.inOut",

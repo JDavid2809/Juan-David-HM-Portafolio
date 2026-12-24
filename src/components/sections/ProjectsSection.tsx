@@ -174,12 +174,12 @@ export function ProjectsSection() {
 
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        () => createScrollTimeline("+=300%", 0.55)
+        () => createScrollTimeline("+=340%", 0.55)
       );
 
       mm.add(
         "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-        () => createScrollTimeline("+=230%", 0.5)
+        () => createScrollTimeline("+=260%", 0.5)
       );
 
       return () => mm.revert();
